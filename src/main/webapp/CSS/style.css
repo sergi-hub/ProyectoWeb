@@ -1,0 +1,20 @@
+/* Hero de la página de bienvenida */
+.hero {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%);
+    background-size: cover;
+    background-image: url("../img/banner.jpg");
+}
+
+/* Que los enlaces de bienvenida resalten un poco */
+main a {
+    color: #d63384;
+    text-decoration: none;
+}
+main a:hover {
+    text-decoration: underline;
+}
+
+span a {
+	color: pink;
+	text-decoration: none;
+}

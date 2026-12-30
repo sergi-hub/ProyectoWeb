@@ -1,0 +1,10 @@
+/build/
+*.class
+*.log
+
+# Cookies de sesión que generan los scripts
+cucu
+
+# Fotos: solo se publica la imagen por defecto
+/fotos/*
+!/fotos/default.jpg

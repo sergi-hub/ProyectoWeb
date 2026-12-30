@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns="https://jakarta.ee/xml/ns/jakartaee"
+	xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+	id="WebApp_ID" version="6.0">
+	<display-name>nol2526</display-name>
+
+	<!-- Esta es la página que obtenemos al pedir la raíz (como la por defecto) -->
+	<welcome-file-list>
+		<welcome-file>index.jsp</welcome-file>
+	</welcome-file-list>
+
+	<!-- ##### Configuraciónes de seguridad ##### -->
+
+	<!-- Restricción 1: rutas de alumno solo para el rolalu -->
+	<!-- Esta regla indica que si no eres rol-> rolalu no puedes acceder a dicho 
+		recurso -->
+	<security-constraint>
+		<web-resource-collection> <!-- Aquí dentro indicamos a que rutas puede acceder -->
+			<web-resource-name>Zona alumnos</web-resource-name>
+			<url-pattern>/alumno/*</url-pattern> <!-- Aquí indicamos que puede acceder a /alumno/loquesea?var=loquesea -->
+		</web-resource-collection>
+		<auth-constraint> <!-- Aquí especificaremos que roles podrán acceder al recurso -->
+			<role-name>rolalu</role-name>
+		</auth-constraint>
+	</security-constraint>
+
+
+	<!-- TODAS LAS RUTAS NO LISTADAS EN UN security-constraint SERAN PÚBLICAS -->
+
+	<!-- Restricción 2: rutas de profesor solo para el rolpro -->
+	<!-- Exactamente lo mismo pero con el rol -> rolpro -->
+	<security-constraint>
+		<web-resource-collection>
+			<web-resource-name>Zona profesores</web-resource-name>
+			<url-pattern>/profesor/*</url-pattern>
+		</web-resource-collection>
+		<auth-constraint>
+			<role-name>rolpro</role-name>
+		</auth-constraint>
+	</security-constraint>
+
+	<!-- Tipo de autenticación: formulario -->
+	<!-- Cuando alguien intenta acceder a un recurso que require un rol (protegida), 
+		y el usuario no esta logeado, lo manda automáticamente a la ruta especificada 
+		aqui como form-login-page -->
+	<login-config>
+		<auth-method>FORM</auth-method>
+		<form-login-config>
+			<form-login-page>/login.jsp</form-login-page>
+			<form-error-page>/error.jsp</form-error-page><!-- Si nos logeamos mal 
+				nos manda aqui automaticamente -->
+		</form-login-config>
+	</login-config>
+
+	<!-- Roles que existen en la aplicación -->
+	<security-role>
+		<role-name>rolalu</role-name>
+	</security-role>
+	<security-role>
+		<role-name>rolpro</role-name>
+	</security-role>
+
+	<!-- #### Servlets #### -->
+
+	<!-- Se definen los servlets con su nombre y el servlet asociado -->
+	<servlet>
+		<servlet-name>AsignaturasAlumno</servlet-name>
+		<servlet-class>servlets.AsignaturasAlumnoServlet</servlet-class>
+	</servlet>
+	<servlet>
+		<servlet-name>Logout</servlet-name>
+		<servlet-class>servlets.LogoutServlet</servlet-class>
+	</servlet>
+	<servlet>
+		<servlet-name>DetalleAsignaturaAlumno</servlet-name>
+		<servlet-class>servlets.DetalleAsignaturaAlumnoServlet</servlet-class>
+	</servlet>
+	<servlet>
+		<servlet-name>FotoAlumno</servlet-name>
+		<servlet-class>servlets.FotoAlumnoServlet</servlet-class>
+	</servlet>
+	<servlet>
+		<servlet-name>PerfilAlumno</servlet-name>
+		<servlet-class>servlets.PerfilAlumnoServlet</servlet-class>
+	</servlet>
+	<servlet>
+		<servlet-name>CertificadoAlumno</servlet-name>
+		<servlet-class>servlets.CertificadoAlumnoServlet</servlet-class>
+	</servlet>
+	<servlet>
+		<servlet-name>AsignaturasProfesor</servlet-name>
+		<servlet-class>servlets.AsignaturasProfesorServlet</servlet-class>
+	</servlet>
+	<servlet>
+		<servlet-name>AlumnosDeAsignatura</servlet-name>
+		<servlet-class>servlets.AlumnosDeAsignaturaServlet</servlet-class>
+	</servlet>
+	<servlet>
+		<servlet-name>FotoAlumnoProfesor</servlet-name>
+		<servlet-class>servlets.FotoAlumnoProfesorServlet</servlet-class>
+	</servlet>
+	<servlet>
+		<servlet-name>FichaAlumnoJson</servlet-name>
+		<servlet-class>servlets.FichaAlumnoJsonServlet</servlet-class>
+	</servlet>
+	<servlet>
+		<servlet-name>ActualizarNota</servlet-name>
+		<servlet-class>servlets.ActualizarNotaServlet</servlet-class>
+	</servlet>
+
+
+
+	<!-- Se asignan los servlets a una ruta especifica -->
+	<servlet-mapping>
+		<servlet-name>AsignaturasAlumno</servlet-name>
+		<url-pattern>/alumno/asignaturas</url-pattern>
+	</servlet-mapping>
+
+	<servlet-mapping>
+		<servlet-name>DetalleAsignaturaAlumno</servlet-name>
+		<url-pattern>/alumno/asignatura</url-pattern>
+	</servlet-mapping>
+
+	<servlet-mapping>
+		<servlet-name>Logout</servlet-name>
+		<url-pattern>/logout</url-pattern>
+	</servlet-mapping>
+
+	<servlet-mapping>
+		<servlet-name>FotoAlumno</servlet-name>
+		<url-pattern>/alumno/foto</url-pattern>
+	</servlet-mapping>
+
+	<servlet-mapping>
+		<servlet-name>PerfilAlumno</servlet-name>
+		<url-pattern>/alumno/perfil</url-pattern>
+	</servlet-mapping>
+
+	<servlet-mapping>
+		<servlet-name>CertificadoAlumno</servlet-name>
+		<url-pattern>/alumno/certificado</url-pattern>
+	</servlet-mapping>
+
+	<servlet-mapping>
+		<servlet-name>AsignaturasProfesor</servlet-name>
+		<url-pattern>/profesor/asignaturas</url-pattern>
+	</servlet-mapping>
+
+	<servlet-mapping>
+		<servlet-name>AlumnosDeAsignatura</servlet-name>
+		<url-pattern>/profesor/asignatura</url-pattern>
+	</servlet-mapping>
+
+	<servlet-mapping>
+		<servlet-name>FotoAlumnoProfesor</servlet-name>
+		<url-pattern>/profesor/foto</url-pattern>
+	</servlet-mapping>
+
+	<servlet-mapping>
+		<servlet-name>FichaAlumnoJson</servlet-name>
+		<url-pattern>/profesor/ficha</url-pattern>
+	</servlet-mapping>
+
+	<servlet-mapping>
+		<servlet-name>ActualizarNota</servlet-name>
+		<url-pattern>/profesor/nota</url-pattern>
+	</servlet-mapping>
+
+
+
+	<!-- Carpeta base de recursos externos al despliegue -->
+	<context-param>
+		<param-name>carpetaBase</param-name>
+		<param-value>/tmp/app</param-value>
+	</context-param>
+
+	<!-- Subcarpeta de fotografías (relativa a carpetaBase) -->
+	<context-param>
+		<param-name>carpetaFotos</param-name>
+		<param-value>fotos</param-value>
+	</context-param>
+
+
+	<!-- #### Filtros #### -->
+	<filter><!-- Se especifica nombre y ubicación del filtro -->
+		<filter-name>Logs</filter-name>
+		<filter-class>filtros.LogsFilter</filter-class>
+
+
+		<!-- Activar/desactivar el filtro -->
+		<init-param>
+			<param-name>activo</param-name>
+			<param-value>true</param-value>
+		</init-param>
+
+		<!-- Parametros para acceder a las rutas y nombre del fichero de logs -->
+		<init-param>
+			<param-name>fichero</param-name>
+			<param-value>nol2526.log</param-value>
+		</init-param>
+		<init-param>
+			<param-name>carpetaLogs</param-name>
+			<param-value>logs</param-value>
+		</init-param>
+	</filter>
+
+	<!-- Indica en que punto de la app se usará el filtro, en este caso /* indica 
+		en toda la app -->
+	<filter-mapping>
+		<filter-name>Logs</filter-name>
+		<url-pattern>/*</url-pattern>
+	</filter-mapping>
+
+	<!-- Filtro de autenticación contra CentroEducativo -->
+	<filter>
+		<filter-name>Auth</filter-name>
+		<filter-class>filtros.AuthFilter</filter-class>
+	</filter>
+	<filter-mapping>
+		<filter-name>Auth</filter-name>
+		<url-pattern>/alumno/*</url-pattern>
+	</filter-mapping>
+	<filter-mapping>
+		<filter-name>Auth</filter-name>
+		<url-pattern>/profesor/*</url-pattern>
+	</filter-mapping>
+
+	<!-- Se han manejado las paginas de error -->
+	<error-page>
+		<error-code>403</error-code>
+		<location>/error403.jsp</location>
+	</error-page>
+	<error-page>
+		<error-code>404</error-code>
+		<location>/error404.jsp</location>
+	</error-page>
+	<error-page>
+		<error-code>500</error-code>
+		<location>/error500.jsp</location>
+	</error-page>
+</web-app>
